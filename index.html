@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17253d">
+  <meta name="description" content="Marcel sammelt XP, Nachweise und Trophäen auf der KI-Lernreise durch sechs Welten.">
+  <title>AI CERT QUEST · Marcel</title>
+  <link rel="icon" href="./assets/icon-192.png">
+  <link rel="apple-touch-icon" href="./assets/icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="sky">
+    <div class="shell">
+      <nav class="topbar" aria-label="Hauptnavigation">
+        <a class="brand" href="./"><img src="./assets/block.png" alt=""> CERT QUEST</a>
+        <div class="toplinks"><a href="#world-map">Karte</a><a href="#quest-log">Quests</a><a href="#trophies">Trophäen</a></div>
+        <a class="save-link" href="#save-tools"><span class="save-dot"></span><span id="save-status">Lokaler Spielstand</span></a>
+      </nav>
+      <div class="title-area">
+        <div class="ribbon">MARCEL'S LEARNING JOURNEY</div>
+        <h1>AI CERT QUEST</h1>
+        <p>Sechs Welten. Eine KI-Lernreise.</p>
+        <img class="hero-block" src="./assets/block.png" alt="">
+        <img class="hero-star" src="./assets/star.png" alt="">
+        <img class="hero-coin" src="./assets/coin.png" alt="">
+      </div>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hud" aria-label="Marcel und Spielfortschritt">
+      <div class="player">
+        <span class="avatar"><img src="./assets/hero.png" alt=""></span>
+        <div><span class="eyebrow">PLAYER 01</span><strong>Marcel</strong><span id="rank">AI Explorer</span></div>
+      </div>
+      <div class="experience">
+        <div class="xp-head"><strong id="level">LEVEL 01</strong><span id="xp-label">20 / 100 XP</span></div>
+        <div class="meter" id="meter" role="progressbar" aria-label="Level-Fortschritt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20"><div id="fill"></div></div>
+        <p id="next-level">80 XP bis Level 2</p>
+      </div>
+      <dl class="stats">
+        <div><dt><img src="./assets/coin.png" alt=""> Gesamt-XP</dt><dd id="total-xp">20</dd></div>
+        <div><dt><img src="./assets/flag.png" alt=""> Quests</dt><dd id="completed">0</dd></div>
+        <div><dt><span class="in-icon" aria-hidden="true">in</span> LinkedIn</dt><dd id="linkedin">0</dd></div>
+      </dl>
+    </section>
+    <div class="board">
+      <section id="world-map" aria-labelledby="map-title">
+        <div class="section-head"><h2 id="map-title"><img src="./assets/flag.png" alt=""> World Map</h2><p id="map-count">0 / 6 Welten geschafft</p></div>
+        <div class="map-frame">
+          <div class="map" id="worlds"></div>
+          <div class="map-key"><span><i class="map-dot current-dot"></i> Auf der Route</span><span><i class="map-dot clear-dot"></i> Welt geschafft</span><span class="map-help">Welt wählen, um Quests zu filtern</span></div>
+        </div>
+      </section>
+      <section id="story" aria-labelledby="story-title">
+        <div class="section-head"><h2 id="story-title"><img src="./assets/block.png" alt=""> Deine Route</h2></div>
+        <div class="story-panel" id="next-quest"></div>
+      </section>
+    </div>
+    <section id="quest-log" aria-labelledby="quests-title">
+      <div class="section-head quest-head"><h2 id="quests-title"><img src="./assets/block.png" alt=""> Quest Log <span id="quest-count"></span></h2><button class="btn gold" id="add">+ Eigene Quest</button></div>
+      <div class="quest-toolbar">
+        <div class="filters" id="filters" aria-label="Quest-Filter"></div>
+        <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Quest suchen …" aria-label="Quest suchen"></label>
+      </div>
+      <div class="quests" id="quests"></div>
+    </section>
+    <section id="trophies" aria-labelledby="trophies-title">
+      <div class="section-head"><h2 id="trophies-title"><img src="./assets/trophy.png" alt=""> Trophy Room</h2><p id="trophy-count"></p></div>
+      <h3 class="subhead">Erfolge</h3>
+      <div class="badges achievements" id="achievements"></div>
+      <h3 class="subhead">Welten-Trophäen</h3>
+      <div class="badges" id="badges"></div>
+    </section>
+    <footer id="save-tools">
+      <div class="section-head"><h2>Spielstand</h2></div>
+      <div class="save-tools">
+        <button class="btn dark" id="export">↓ Sicherung exportieren</button>
+        <button class="btn dark" id="import">↑ Sicherung importieren</button>
+        <button class="btn dark" id="install">App installieren</button>
+        <button class="btn dark" id="reset">Neu starten</button>
+        <input id="import-file" type="file" accept=".json,application/json" hidden>
+      </div>
+      <details>
+        <summary>Spielregeln &amp; Quellen</summary>
+        <p>Je 100 XP steigst du ein Level auf. Beim Start erhältst du bis zu 20 XP als Teil der Quest-Belohnung. Beim Abschluss bekommst du den Rest. Schwierigkeit, Lernaufwand und Praxisbezug bestimmen die Spielwerte. Ein bereits absolvierter Kurs kann direkt abgeschlossen werden. LinkedIn-Meilensteine zählen separat.</p>
+        <p>Ein Weltpokal setzt alle Katalogquests dieser Welt voraus. Eigene Quests zählen für XP und persönliche Erfolge. Spielstände werden auf diesem Browser gespeichert. Für einen Gerätewechsel exportiere deine Sicherung und importiere sie im Zielbrowser.</p>
+        <p>Abschlusszertifikate bestätigen einen Kursabschluss. Badges sind digitale Lernnachweise. Applied Skills setzen ein praktisches Assessment voraus. Formale Zertifizierungen haben eigene Prüfungs- und Preisbedingungen. Markierte Angebote bitte vor der Anmeldung prüfen.</p>
+        <p id="sources"></p>
+      </details>
+      <div class="footer-end"><span>AI CERT QUEST</span><a href="#top" id="back-top">↑ Nach oben</a></div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog id="quest-dialog" aria-labelledby="quest-dialog-title">
+    <form id="quest-form">
+      <h2 id="quest-dialog-title">Neue Quest</h2>
+      <label>Kurstitel <input name="title" required maxlength="100" autofocus></label>
+      <div class="form-grid">
+        <label>Welt <select name="world" id="world-select"></select></label>
+        <label>XP-Belohnung <input name="xp" type="number" min="20" max="1000" value="100" required></label>
+      </div>
+      <label>Kurs-URL (optional) <input name="url" type="url" placeholder="https://…" maxlength="2048"></label>
+      <label>Beschreibung (optional) <textarea name="description" maxlength="240" rows="2"></textarea></label>
+      <div class="form-grid">
+        <label>Nachweis <select name="credential" id="credential-select"></select></label>
+        <label>Teilnahme <select name="cost" id="cost-select"></select></label>
+      </div>
+      <div class="actions dialog-actions"><button type="submit" class="btn green">Speichern</button><button type="button" class="btn light" data-close="quest-dialog">Abbrechen</button></div>
+    </form>
+  </dialog>
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title">
+    <form method="dialog">
+      <h2 id="confirm-title"></h2>
+      <p id="confirm-message"></p>
+      <div class="actions dialog-actions"><button class="btn light" value="cancel" autofocus>Abbrechen</button><button class="btn gold" value="confirm" id="confirm-action">Bestätigen</button></div>
+    </form>
+  </dialog>
+  <dialog id="install-dialog" aria-labelledby="install-title">
+    <form method="dialog">
+      <h2 id="install-title">App installieren</h2>
+      <p>Auf dem iPhone in Safari auf <strong>Teilen</strong> tippen und <strong>Zum Home-Bildschirm</strong> wählen. In anderen Browsern findest du die Installationsoption im Browser-Menü, sofern verfügbar.</p>
+      <button class="btn green">Schließen</button>
+    </form>
+  </dialog>
+  <noscript><p class="noscript">Zum Spielen bitte JavaScript aktivieren.</p></noscript>
+</body>
+</html>

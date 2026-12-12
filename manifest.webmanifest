@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "AI CERT QUEST",
+  "short_name": "Cert Quest",
+  "description": "Marcel sammelt XP und Nachweise auf der KI-Lernreise durch sechs Welten.",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#151f35",
+  "theme_color": "#17253d",
+  "icons": [
+    { "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
